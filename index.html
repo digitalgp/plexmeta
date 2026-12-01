@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragon Bandwidth Buddy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Dragon Bandwidth Buddy</h1>
+      <p>Self-hosted dragon pet powered by SABnzbd historical usage</p>
+    </header>
+
+    <section class="card config">
+      <h2>Polling</h2>
+      <div class="grid">
+        <label>
+          Poll interval (seconds)
+          <input id="pollInterval" type="number" min="5" max="600" value="30" />
+        </label>
+      </div>
+      <div class="actions">
+        <button id="saveConfig">Save</button>
+        <button id="pollNow" class="secondary">Poll now</button>
+      </div>
+      <p id="status" class="status">Ready.</p>
+    </section>
+
+    <section class="card pet-zone">
+      <h2>Dragon</h2>
+      <div class="pet-wrap">
+        <div id="petSprite" class="pet">🥚</div>
+      </div>
+      <div class="stats">
+        <div><strong>Stage:</strong> <span id="stageLabel">Dragon Egg</span></div>
+        <div><strong>Historical usage:</strong> <span id="usageLabel">0 MB</span></div>
+        <div><strong>Current speed:</strong> <span id="speedLabel">0 MB/s</span></div>
+        <div><strong>Mood:</strong> <span id="moodLabel">Dormant</span></div>
+      </div>
+      <div class="meter-wrap">
+        <label for="growthMeter">Growth to next stage</label>
+        <progress id="growthMeter" max="100" value="0"></progress>
+      </div>
+    </section>
+
+    <section class="card checklist">
+      <h2>Self-hosting checklist</h2>
+      <ol>
+        <li>Run <code>node server.js</code> on your LAN-accessible host.</li>
+        <li>Set <code>SAB_BASE_URL</code> and <code>SAB_API_KEY</code> env vars if needed.</li>
+        <li>Open this dashboard and watch your dragon evolve from historical usage.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
